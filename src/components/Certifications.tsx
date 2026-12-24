@@ -1,17 +1,28 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { certifications } from '../data/certifications';
+import { certifications, sortCertificationsByDate } from '../data/certifications';
 import { isValidExternalUrl } from '../data/profile';
 import CertificationCard from './CertificationCard';
+
+const INITIAL_VISIBLE_COUNT = 6;
+const sortedCertifications = sortCertificationsByDate(certifications);
+const featuredCertifications = sortedCertifications.filter((cert) => cert.featured);
+const initialCertifications = (
+  featuredCertifications.length >= INITIAL_VISIBLE_COUNT
+    ? featuredCertifications
+    : [
+        ...featuredCertifications,
+        ...sortedCertifications.filter((cert) => !cert.featured),
+      ]
+).slice(0, INITIAL_VISIBLE_COUNT);
 
 export default function Certifications() {
   const [showAll, setShowAll] = useState(false);
 
-  const featuredCerts = certifications.filter((cert) => cert.featured);
-  const additionalCount = certifications.length - featuredCerts.length;
-  const visibleCerts = showAll ? certifications : featuredCerts;
+  const visibleCerts = showAll ? sortedCertifications : initialCertifications;
+  const hasMoreCertifications = sortedCertifications.length > initialCertifications.length;
 
-  const hasVerifiedEntries = certifications.some(
+  const hasVerifiedEntries = sortedCertifications.some(
     (cert) => cert.verified && isValidExternalUrl(cert.verificationUrl),
   );
 
@@ -26,7 +37,7 @@ export default function Certifications() {
           <p>
             {hasVerifiedEntries
               ? 'Distinguishing professional certifications, course-completion certificates, and industry job simulations.'
-              : 'Issuers represented across learning programmes and job simulations. Verified titles, dates, and credential links are not yet published.'}
+              : 'Distinguishing professional certifications, course-completion certificates, and industry job simulations. Verification links will be added once confirmed.'}
           </p>
         </div>
 
@@ -36,7 +47,7 @@ export default function Certifications() {
           ))}
         </div>
 
-        {additionalCount > 0 && (
+        {hasMoreCertifications && (
           <div className="cert-toggle-wrap">
             <button
               type="button"
@@ -47,11 +58,11 @@ export default function Certifications() {
             >
               {showAll ? (
                 <>
-                  Show Featured Credentials <ChevronUp size={16} aria-hidden="true" />
+                  Show Less <ChevronUp size={16} aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  View All Certifications ({certifications.length}){' '}
+                  View All Certifications ({sortedCertifications.length}){' '}
                   <ChevronDown size={16} aria-hidden="true" />
                 </>
               )}
