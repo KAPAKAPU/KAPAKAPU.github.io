@@ -97,7 +97,7 @@ export const tickerItems: string[] = [
 ];
 
 export const quickFacts: QuickFact[] = [
-  { value: '8.52/10', label: 'B.Tech CGPA' },
+  { value: '8.5/10', label: 'B.Tech CGPA' },
   { value: '2024', label: 'Graduation year' },
   { value: profile.city, label: profile.country },
 ];
@@ -107,6 +107,6 @@ export const educationEntries: EducationEntry[] = [
     degree: 'B.Tech · Computer Engineering',
     institution: 'Ramrao Adik Institute of Technology, Navi Mumbai',
     period: '2020 — 2024',
-    score: 'CGPA 8.52/10',
+    score: 'CGPA 8.5/10',
   },
 ];
